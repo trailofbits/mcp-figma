@@ -19,13 +19,7 @@ class FigmaServer {
         return args;
     }
     constructor() {
-        this.server = new Server({
-            name: 'mcp-figma',
-            version: '0.1.0',
-            capabilities: {
-                tools: {}
-            }
-        });
+        this.server = new Server({ name: 'mcp-figma', version: '0.1.0' }, { capabilities: { tools: {} } });
         this.authManager = new AuthManager();
         this.api = new FigmaApi(this.authManager);
         this.filesHandler = new FilesHandler(this.api);
